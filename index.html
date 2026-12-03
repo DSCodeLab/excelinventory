@@ -466,8 +466,8 @@ details.map summary{font-size:13px;font-weight:700;color:var(--navy2)}
 .note{font-size:12px;color:var(--ink2)}
 .apibar{background:#eef3fc}
 /* stats */
-.stats{gap:14px;margin-bottom:16px}
-.stat{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:16px;align-items:center;padding:16px 20px;border-radius:18px;background:linear-gradient(135deg,var(--sb1) 0,var(--sb2) 100%);border:1px solid var(--sbd);box-shadow:0 1px 2px rgba(20,45,100,.03)}
+.stats{gap:14px;margin-bottom:16px;width:fit-content;max-width:100%}
+.stat{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:15px;align-items:center;padding:7px 20px;border-radius:18px;background:linear-gradient(135deg,var(--sb1) 0,var(--sb2) 100%);border:1px solid var(--sbd);box-shadow:0 1px 2px rgba(20,45,100,.03)}
 .stat::before{display:none}
 .stat .si{grid-row:1/4;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--si-bg);color:var(--si-c)}
 .stat .si svg{width:28px;height:28px}
@@ -548,6 +548,113 @@ html{zoom:.9}
 .logo{background:none!important;box-shadow:none!important;border-radius:0;width:50px;height:50px;color:#107c41;display:grid;place-items:center}
 .logo svg{width:100%;height:100%;display:block}
 @media(max-width:700px){.logo{width:40px;height:40px}}
+
+/* tabs + insights */
+.tabbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;flex:0 1 auto;min-width:0;padding:2px 2px 6px;margin-bottom:-4px;scrollbar-width:thin}
+.tab{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 8px 0 14px;border-radius:12px;border:1px solid var(--line2);background:#fff;color:var(--navy2);font-size:13.5px;font-weight:650;cursor:pointer;white-space:nowrap;transition:.15s;outline:none;flex:none}
+.tab:hover{border-color:var(--brand)}
+.tab:focus-visible{box-shadow:0 0 0 3px var(--brand-soft)}
+.tab .tn{max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.tab em{font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--brand-soft);color:var(--brand)}
+.tab .tx{width:22px;height:22px;border:0;border-radius:7px;background:transparent;color:inherit;opacity:.55;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.tab .tx:hover{opacity:1;background:rgba(220,38,38,.12);color:var(--bad)}
+.tab:not(:has(.tx)){padding-right:14px}
+.tab.on{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(29,94,224,.28)}
+.tab.on em{background:rgba(255,255,255,.22);color:#fff}
+.tab.on .tx:hover{background:rgba(255,255,255,.22);color:#fff}
+.tabadd{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:12px;border:1.5px dashed #7ea4f0;background:#f4f8ff;color:var(--brand);font-size:13.5px;font-weight:700;cursor:pointer;transition:.15s}
+.tabadd svg{width:16px;height:16px}
+.tabadd:hover{background:#e9f1ff;border-color:var(--brand)}
+.ins{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);margin-bottom:16px;padding:0;overflow:hidden}
+.ins[hidden]{display:none}
+.ins-l{padding:16px 18px;border-right:1px solid var(--line);min-width:0}
+.ins-r{padding:5px 18px;display:flex;flex-direction:column;gap:5px;background:linear-gradient(135deg,#f4f8ff,#fafcff);min-width:0}
+.ins-h{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.ins-h b{font-size:15px;font-weight:800;color:var(--navy2)}
+.ins-h span{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ins-t{max-height:176px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.dtab{min-width:0;width:100%;font-size:13px}
+.dtab th{position:sticky;top:0;background:#eef3fd;color:var(--ink2);padding:8px 14px;font-size:11.5px;letter-spacing:.4px;text-transform:uppercase;border-radius:0!important;border-bottom:1px solid var(--line)}
+.dtab th:last-child,.dtab td:last-child{text-align:right}
+.dtab td{padding:7px 14px;border-bottom:1px solid var(--line)!important;background:#fff!important;font-variant-numeric:tabular-nums}
+.dtab tbody tr:nth-child(even) td{background:#f7f9ff!important}
+.dtab td:last-child{font-weight:700}
+.dtab tr.nd td{color:var(--muted)}
+.ins-f{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:12.5px;color:var(--ink2)}
+.ins-f b{color:var(--navy2)}
+.ins-big{display:flex;align-items:baseline;gap:8px}
+.ins-big b{font-size:36px;font-weight:800;letter-spacing:-.8px;color:var(--brand);line-height:1.1}
+.ins-big span{font-size:13px;font-weight:600;color:var(--ink2)}
+.ins-sub{font-size:12.5px;color:var(--ink2);line-height:1.5;min-height:38px}
+.ins-cmp{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--ink2)}
+.ins-cmp select{height:38px;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--navy2);font-weight:600;padding:0 10px;font-size:13px}
+.ins-cmp select:disabled{opacity:.55}
+.ins-r .btn{margin-top:4px;justify-content:center}
+.ins-r .btn svg{width:18px;height:18px}
+.ins-err{font-size:12px;color:var(--bad);min-height:0}
+.tabform{padding:18px 22px 22px;display:flex;flex-direction:column;gap:8px}
+.tabform label{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.tabform input{height:44px;border-radius:11px;border:1px solid var(--line2);background:#fff;padding:0 14px;font-size:14px;color:var(--navy2);outline:none}
+.tabform input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.tab-err{min-height:18px;font-size:12.5px;color:var(--bad)}
+.tab-act{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
+.tab-act .btn{min-width:110px;justify-content:center}
+@media(max-width:900px){.ins{grid-template-columns:1fr}.ins-l{border-right:0;border-bottom:1px solid var(--line)}}
+@media(prefers-color-scheme:dark){.tab,.ins-cmp select,.tabform input{background:var(--surface)}.tabadd{background:var(--surface2)}.ins-r{background:var(--surface2)}.dtab td{background:var(--surface)!important}.dtab th{background:var(--surface2)}}
+
+/* summary card: collapse + pdf preview */
+.ins{display:block}
+.ins-bar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border:0;background:linear-gradient(180deg,#fafcff,#f3f7ff);border-bottom:1px solid var(--line);cursor:pointer;text-align:left;color:var(--navy2)}
+.ins-bar:hover{background:#eef4ff}
+.ins-bt{display:flex;align-items:baseline;gap:12px;min-width:0}
+.ins-bt b{font-size:15px;font-weight:800}
+.ins-bt span{font-size:12.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ins-tg{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--line2);background:#fff;color:var(--brand)}
+.ins-tg svg{width:17px;height:17px;transition:transform .2s}
+.ins.closed .ins-tg svg{transform:rotate(-90deg)}
+.ins.closed .ins-bar{border-bottom:0}
+.ins-body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr)}
+.ins.closed .ins-body{display:none}
+.pdfbody{height:min(72vh,680px);background:#525659}
+.pdfbody iframe{display:block;width:100%;height:100%;border:0;background:#525659}
+.pdfnone{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#e8edf6;text-align:center;padding:20px}
+.pdfnone span{font-size:13px;opacity:.8}
+#pdfmo .macts .btn{padding:9px 16px}
+#pdfmo .macts .btn svg{width:17px;height:17px}
+@media(max-width:900px){.ins-body{grid-template-columns:1fr}}
+@media(prefers-color-scheme:dark){.ins-bar{background:var(--surface2);color:var(--ink)}.ins-tg{background:var(--surface)}}
+
+/* 8 stat cards */
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat.s-uniq{--sb1:#e8f8fb;--sb2:#f6fcfd;--sbd:#c9e9f1;--si-bg:#cdeff6;--si-c:#0b87a4}
+.stat.s-prev{--sb1:#fdeff6;--sb2:#fff8fb;--sbd:#f5d4e4;--si-bg:#f9d9e8;--si-c:#d1377f}
+.stat small{display:block}
+.stat.s-prev span{font-size:11.2px;letter-spacing:.2px;white-space:nowrap}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}}
+
+/* date / month tabs */
+.ins-h{align-items:center;flex-wrap:wrap}
+.vtabs{display:inline-flex;gap:4px;padding:3px;border-radius:11px;background:#eef3fd;border:1px solid var(--line)}
+.vtab{height:30px;padding:0 13px;border:0;border-radius:8px;background:transparent;color:var(--ink2);font-size:13px;font-weight:700;cursor:pointer;transition:.15s;font-family:inherit}
+.vtab:hover{color:var(--brand)}
+.vtab.on{background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(20,45,100,.14)}
+@media(prefers-color-scheme:dark){.vtabs{background:var(--surface2)}.vtab.on{background:var(--surface)}}
+
+/* tab hint + verification */
+.tabhint{font-size:13px;color:var(--ink2);padding:0 4px}
+.tabs{align-items:center}
+#tabmo.legacy #tabCancel,#tabmo.legacy #tabClose{display:none}
+.vrf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vrf div{display:flex;flex-direction:column;gap:2px;padding:5px 10px;border-radius:10px;border:1px solid var(--line)}
+.vrf span{font-size:11px;font-weight:600;color:var(--ink2);line-height:1.25}
+.vrf b{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums}
+.vrf b.am{color:#c46f00}.vrf b.gr{color:#0e8c5e}
+.vrf em{display:block;font-style:normal;font-weight:800;font-size:11.5px;letter-spacing:.2px}
+.vrf .v1{background:linear-gradient(135deg,#e6f0ff,#f4f8ff);border-color:#bcd3fb}.vrf .v1 b,.vrf .v1 em{color:#1d5ee0}
+.vrf .v2{background:linear-gradient(135deg,#fff0d9,#fff8ec);border-color:#f6d49a}.vrf .v2 b,.vrf .v2 em{color:#c46f00}
+.vrf .v3{background:linear-gradient(135deg,#dcf7ea,#f0fbf5);border-color:#a9e5c8}.vrf .v3 b{color:#0e8c5e}
+@media(prefers-color-scheme:dark){.vrf div{background:var(--surface)}}
 
 </style>
 </head>
@@ -635,13 +742,43 @@ html{zoom:.9}
 </aside>
 
     <section style="min-width:0">
+      <div class="tabbar" id="tabbar">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Data tabs"></div>
+        <button class="tabadd" id="tabAdd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>New tab</button>
+      </div>
+      <div class="card ins" id="ins" hidden>
+        <button class="ins-bar" id="insBar" type="button" aria-expanded="true" aria-controls="insBody">
+          <span class="ins-bt"><b>Summary</b><span id="insBrief"></span></span>
+          <span class="ins-tg" id="insTg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="ins-body" id="insBody">
+        <div class="ins-l">
+          <div class="ins-h"><div class="vtabs" role="tablist" aria-label="Group records by"><button type="button" class="vtab on" role="tab" aria-selected="true" data-v="date">Date-wise records</button><button type="button" class="vtab" role="tab" aria-selected="false" data-v="month">Month-wise records</button></div><span id="insBy">by NIC Activation Date, latest first</span></div>
+          <div class="ins-t"><table class="dtab"><thead><tr><th id="dtHead">Date</th><th>Count</th></tr></thead><tbody id="dateBody"></tbody></table></div>
+          <div class="ins-f" id="dateFoot"></div>
+        </div>
+        <div class="ins-r">
+          <div class="ins-h"><b>New unique data</b><span id="newTabName"></span></div>
+          <div class="ins-big"><b id="newCount">0</b><span>new IMEIs</span></div>
+          <div class="ins-sub" id="newSub"></div>
+          <div class="vrf" id="newVrf"></div>
+          <label class="ins-cmp" hidden style="display:none">Compare with
+            <select id="newMode"><option value="all">All earlier tabs</option><option value="prev">Previous tab only</option></select>
+          </label>
+          <button class="btn primary" id="newPdf" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>Download PDF</button>
+          <div class="ins-err" id="newErr"></div>
+        </div>
+        </div>
+      </div>
       <div class="stats">
         <div class="card stat s-total"><i class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/></svg></i><span>Total records</span><b id="total">0</b><small>After removing duplicates</small></div>
         <div class="card stat s-odd"><i class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/></svg></i><span>Odd records</span><b id="oddCount">0</b><small>From the Odd block</small></div>
         <div class="card stat s-even"><i class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/></svg></i><span>Even records</span><b id="evenCount">0</b><small>From the Even block</small></div>
+        <div class="card stat s-uniq" id="cUniq"><i class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></svg></i><span>Previous Records</span><b id="uniqImei">0</b><small id="prevRecSub">Before latest date</small></div>
         <div class="card stat s-warn" id="cMissing"><i class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.1"/></svg></i><span>Mapping missing</span><b id="missing">0</b><small>VLTD vehicle number blank</small></div>
         <div class="card stat s-gap" id="cOdd"><i class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h11M4 12h8M4 18h8"/><path d="M15.5 14.5l5 5M20.5 14.5l-5 5"/></svg></i><span>Odd S.No. missing</span><b id="oddMissing">0</b><small>Gaps in odd sequence</small></div>
         <div class="card stat s-gap" id="cEven"><i class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h11M4 12h8M4 18h8"/><path d="M18 14v6M15 17h6"/></svg></i><span>Even S.No. missing</span><b id="evenMissing">0</b><small>Gaps in even sequence</small></div>
+        <div class="card stat s-prev" id="cPrev"><i class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2.5 2.5L16 13"/></svg></i><span>SIM Expired</span><b id="prevAct">0</b><small id="prevActDate">Till today</small></div>
       </div>
 
       <div class="card tcard">
@@ -748,6 +885,32 @@ html{zoom:.9}
         </div>
       <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Your file never leaves this device. Keep the source column order consistent with the mapping above.</span></p>
     </div>
+  </div>
+</div>
+<div class="mo" id="pdfmo" role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
+  <div class="md" style="width:min(1100px,100%)">
+    <div class="mhead">
+      <div class="xi" style="background:#fdecea;color:#d93025">PDF</div>
+      <div class="mtxt"><b id="pdfTitle">New Unique Records - Preview</b><span id="pdfSub"></span></div>
+      <div class="macts"><button class="btn primary" id="pdfDl" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 18v1a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1"/></svg>Download PDF</button></div>
+      <button class="mx" id="pdfClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="pdfbody" id="pdfBody"></div>
+  </div>
+</div>
+<div class="mo" id="tabmo" role="dialog" aria-modal="true" aria-labelledby="tabTitle">
+  <div class="md" style="width:min(440px,100%)">
+    <div class="mhead">
+      <div class="xi" style="background:var(--brand-soft);color:var(--brand)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div>
+      <div class="mtxt"><b id="tabTitle">New tab</b><span id="tabSub">Each tab keeps its own data, stats and table.</span></div>
+      <button class="mx" id="tabClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <form class="tabform" id="tabForm" autocomplete="off">
+      <label for="tabName">Tab name</label>
+      <input id="tabName" type="text" maxlength="30" placeholder="e.g. 02 Dec upload" spellcheck="false">
+      <div class="tab-err" id="tabErr"></div>
+      <div class="tab-act"><button type="button" class="btn ghost" id="tabCancel">Cancel</button><button type="submit" class="btn primary" id="tabCreate">Create tab</button></div>
+    </form>
   </div>
 </div>
 <div class="mo" id="gsmo" role="dialog" aria-modal="true" aria-labelledby="gsTitle">
@@ -859,14 +1022,25 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 
 function setFile(file){
   if(!file)return;
+  if(!TAB_ID){
+    if(!/\.(xlsx|xls)$/i.test(file.name)){showMessage("Please select a valid .xlsx or .xls file.","error");return;}
+    pendingFile=file;openTabModal("gate");return;
+  }
+  setFileNow(file);
+}
+let baseImeis=[],FETCH_ONLY=null;
+function setFileNow(file){
+  if(!file)return;
   if(!/\.(xlsx|xls)$/i.test(file.name)){showMessage("Please select a valid .xlsx or .xls file.","error");return;}
   sourceFile=file;fileMeta={name:file.name,size:file.size};
   const fi=$("fileinfo");fi.classList.add("show");
   fi.innerHTML='<div class="fi">XLS</div><div><b>'+escapeHtml(file.name)+'</b><span>'+(file.size/1024).toFixed(1)+' KB</span></div>'+FI_TRASH;
   $("process").disabled=!projReady();$("download").disabled=true;$("search").disabled=true;$("clear").disabled=false;
   $("processLabel").textContent="Process Excel File";
-  finalRows=[];page=1;resetStats();render();setStep(2);
-  showMessage("File selected. Click Process Excel File to arrange the records.","ok");
+  if(finalRows.length){page=1;render();setStep(2);
+   showMessage("File selected. Your "+finalRows.length.toLocaleString("en-IN")+" saved records are kept - click Process Excel File to add only the new IMEIs.","ok");}
+  else{finalRows=[];page=1;resetStats();render();setStep(2);
+   showMessage("File selected. Click Process Excel File to arrange the records.","ok");}
 }
 $("drop").addEventListener("click",()=>$("file").click());
 $("file").addEventListener("change",e=>setFile(e.target.files[0]));
@@ -903,9 +1077,24 @@ $("process").addEventListener("click",async()=>{
   all.sort((a,b)=>(Number(a[0])||0)-(Number(b[0])||0));
   // Remove duplicate S.No. + device serial combinations only; preserve distinct device rows.
   const seen=new Set();
-  finalRows=all.filter(r=>{const k=clean(r[0])+"|"+clean(r[2]);if(seen.has(k))return false;seen.add(k);return true;});
+  const fresh=all.filter(r=>{const k=clean(r[0])+"|"+clean(r[2]);if(seen.has(k))return false;seen.add(k);return true;});
+  if(!fresh.length)throw new Error("No Odd or Even records found. Please check that the source columns match the mapping.");
+  let mergeInfo=null;
+  if(finalRows.length){
+   // keep the saved data; add only IMEIs that are not saved yet
+   const have=new Set(finalRows.map(imeiKey).filter(Boolean));
+   const add=fresh.filter(r=>{const k=imeiKey(r);return k&&!have.has(k);});
+   const addSet=new Set(add.map(imeiKey));
+   if(add.length){
+    baseImeis=[...have];
+    let n=finalRows.reduce((m,r)=>Math.max(m,Number(r[0])||0),0);
+    add.forEach(r=>{r[0]=++n;});
+    finalRows=finalRows.concat(add);FETCH_ONLY=addSet;
+   }
+   mergeInfo={incoming:new Set(fresh.map(imeiKey).filter(Boolean)).size,added:addSet.size,existed:new Set(fresh.map(imeiKey).filter(k=>k&&have.has(k))).size,kept:have.size};
+  }else{baseImeis=[];finalRows=fresh;}
   enrich();
-  if(!finalRows.length)throw new Error("No Odd or Even records found. Please check that the source columns match the mapping.");
+  const mergedStats=!!mergeInfo;
   const oddSet=new Set(oddRows.map(r=>Number(r[0])).filter(n=>Number.isInteger(n)&&n>0));
   const evenSet=new Set(evenRows.map(r=>Number(r[0])).filter(n=>Number.isInteger(n)&&n>0));
   const maxOdd=oddSet.size?Math.max(...oddSet):0;
@@ -914,12 +1103,14 @@ $("process").addEventListener("click",async()=>{
   for(let n=1;n<=maxOdd;n+=2)if(!oddSet.has(n))oddGap++;
   for(let n=2;n<=maxEven;n+=2)if(!evenSet.has(n))evenGap++;
   const f=n=>n.toLocaleString("en-IN");
-  setStats(f(finalRows.length),f(oddRows.length),f(evenRows.length),f(finalRows.filter(r=>!r[5]).length),f(oddGap),f(evenGap));
+  if(mergedStats){const oc=finalRows.filter(r=>(Number(r[0])||0)%2===1).length;setStats(f(finalRows.length),f(oc),f(finalRows.length-oc),f(finalRows.filter(r=>!r[5]).length),"0","0");}
+  else setStats(f(finalRows.length),f(oddRows.length),f(evenRows.length),f(finalRows.filter(r=>!r[5]).length),f(oddGap),f(evenGap));
   $("download").disabled=false;$("search").disabled=false;$("processLabel").textContent="Process Again";
   workbookName=sourceFile.name.replace(/\.(xlsx|xls)$/i,"");
   page=1;render();setStep(3);saveState();
   setTimeout(()=>{if(!apiAbort)fetchFromApi();},50);
-  showMessage("Successfully arranged "+f(finalRows.length)+" records. IMEI values were read from sorting_1 for both Odd and Even rows. Mapping Missing counts records where Vehicle Reg No (VLTD) is blank.","ok");
+  if(mergeInfo)showMessage(mergeInfo.added?"Added "+f(mergeInfo.added)+" new unique IMEIs ("+f(mergeInfo.existed)+" were already saved). Total now "+f(finalRows.length)+" records. Fetching portal data for the new IMEIs only.":"No new IMEIs - all "+f(mergeInfo.incoming)+" IMEIs in this file are already saved. Nothing changed.",mergeInfo.added?"ok":"error");
+  else showMessage("Successfully arranged "+f(finalRows.length)+" records.","ok");
  }catch(err){showMessage(err.message||"Unable to process this workbook.","error");}
 });
 
@@ -948,6 +1139,8 @@ $("pager").addEventListener("click",e=>{const b=e.target.closest(".pg");if(!b||b
 $("perPage").addEventListener("change",e=>{perPage=Number(e.target.value);page=1;render();});
 
 function render(){
+ if(typeof updExpiry==="function"&&Date.now()-(window.__ex||0)>400){window.__ex=Date.now();try{updExpiry();}catch(e){}}
+ insCheck();
  const q=$("search").value.toLowerCase().trim();
  const vf=$("vfilter").value;
  const vOk=r=>vf==="all"||(vf==="vltd"&&!clean(r[5]))||(vf==="vahan"&&!clean(r[6]))||(vf==="either"&&(!clean(r[5])||!clean(r[6])))||(vf==="mapped"&&clean(r[5])&&clean(r[6]));
@@ -1121,7 +1314,7 @@ $("mo").addEventListener("click",e=>{if(e.target===$("mo"))closePreview();});
 
 function clearAll(){
  if(apiAbort)apiAbort.abort();lookup=new Map();vmap=new Map();pairMap=new Map();$("apiTxt").textContent="";$("apiProg").style.display="none";
- sourceFile=null;fileMeta=null;finalRows=[];DB.del(stateKey()).catch(()=>{});$("file").value="";$("fileinfo").classList.remove("show");
+ sourceFile=null;fileMeta=null;finalRows=[];baseImeis=[];if(TAB_ID)DB.del(stateKey()).catch(()=>{});setTabCount(0);$("file").value="";$("fileinfo").classList.remove("show");
  $("process").disabled=true;$("download").disabled=true;$("search").disabled=true;$("search").value="";
  $("processLabel").textContent="Process Excel File";$("clear").disabled=true;
  page=1;$("vfilter").value="all";resetStats();render();setStep(1);$("message").className="message";$("message").textContent="";
@@ -1419,7 +1612,8 @@ function applyApiItem(imei,o){
 async function fetchFromApi(){
  if(!finalRows.length){$("apiTxt").textContent="Process the NIC file first.";$("apiProg").style.display="block";return;}
  // only rows that still miss SIM expiry / client (so a re-run just retries the gaps)
- const imeis=[...new Set(finalRows.filter(r=>!clean(r[8])||!clean(r[13])).map(r=>clean(r[1]).replace(/\.0+$/,"")).filter(Boolean))];
+ const only=FETCH_ONLY;FETCH_ONLY=null;
+ const imeis=[...new Set(finalRows.filter(r=>!clean(r[8])||!clean(r[13])).map(r=>clean(r[1]).replace(/\.0+$/,"")).filter(k=>k&&(!only||only.has(k))))];
  if(!imeis.length){$("apiTxt").innerHTML="<span class='okk'>All rows already have data.</span>";$("apiProg").style.display="block";$("apiFill").style.width="100%";return;}
  const ctl=new AbortController();apiAbort=ctl;
  const total=imeis.length,t0=Date.now(),fmt=n=>n.toLocaleString("en-IN");
@@ -1500,12 +1694,23 @@ async function fetchFromApi(){
  await runPass(imeis,API_WORKERS,API_CONC);
  // verification passes: retry every failed or not-found IMEI more gently (up to 2 times)
  streakMax=Infinity;
+ // Errors are always retried in full. "Not in portal" answers are re-checked in full only when there are few of them
+ // (or when a re-check proves they were unreliable). If most of the file is simply not in this portal (another state's data),
+ // a random sample is re-checked instead: if none of the sample turns up, the rest are accepted as truly absent.
+ const SAMPLE=80;let sampled=0,sampleHits=0,missUnreliable=false;
+ const shuffled=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
  for(let p=1;p<=2&&!ctl.signal.aborted;p++){
-  const again=[...errSet,...missSet];
+  const errs=[...errSet],miss=[...missSet];let recheck;
+  if(miss.length<=SAMPLE*1.25||missUnreliable)recheck=miss;
+  else if(p===1){recheck=shuffled(miss).slice(0,SAMPLE);sampled=recheck.length;}
+  else recheck=[];
+  const again=errs.concat(recheck);
   if(!again.length)break;
   label="Verifying "+(p)+"/2";passTotal=again.length;passDone=0;passT0=Date.now();
-  await new Promise(r=>setTimeout(r,p*600));
-  await runPass(again,2,5);
+  await new Promise(r=>setTimeout(r,p*400));
+  const gentle=errs.length>0;                       // real failures: go easy on the portal; plain misses can run fast
+  await runPass(again,gentle?2:4,gentle?5:10);
+  if(sampled&&p===1){sampleHits=recheck.filter(i=>okSet.has(i)).length;if(sampleHits>0)missUnreliable=true;}
  }
  const aborted429=streak>=1;
  const stopped=ctl.signal.aborted&&!aborted429;apiAbort=null;
@@ -1518,7 +1723,7 @@ async function fetchFromApi(){
   const pend=total-okSet.size-missSet.size-errSet.size;
   $("apiTxt").innerHTML=(stopped?"Stopped · ":"<span class='okk'>Done in "+secs+"s · avg "+avg+"/sec · </span>")+
    fmt(okSet.size)+" matched (exact IMEI)"+
-   (missSet.size?" · <b>"+fmt(missSet.size)+" not in portal</b> (checked 3 times)":"")+
+   (missSet.size?" · <b>"+fmt(missSet.size)+" not in portal</b> ("+(sampled&&!missUnreliable?"none of a "+sampled+"-IMEI re-check sample was found":"checked 3 times")+")":"")+
    (errSet.size?" · <span class='bad'>"+fmt(errSet.size)+" failed</span>":"")+
    (pend>0?" · "+fmt(pend)+" not checked":"")+" of "+fmt(total)+" IMEIs";
  }
@@ -1535,17 +1740,20 @@ const DB={
  async del(k){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction("kv","readwrite");t.objectStore("kv").delete(k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);});}
 };
 function saveState(){
+ if(!TAB_ID)return;
  const stats=["total","oddCount","evenCount","missing","oddMissing","evenMissing"].map(id=>$(id).textContent);
- DB.set(stateKey(),{ver:2,finalRows,stats,fileMeta,workbookName,perPage,savedAt:Date.now()}).catch(()=>{});
+ DB.set(stateKey(),{ver:2,finalRows,baseImeis,stats,fileMeta,workbookName,perPage,savedAt:Date.now()}).catch(()=>{});
+ if(typeof setTabCount==="function")setTabCount(finalRows.length);
 }
 async function restoreState(){
+ if(!TAB_ID)return;
  try{
   const s=await DB.get(stateKey());
   if(!s||!s.finalRows||!s.finalRows.length)return;
   if(s.ver!==2){ // older layout (11 status | 12 client | 13 nic ms | 14 reg ms) -> new layout
    s.finalRows=s.finalRows.map(r=>r.length>=15||r.length===14?[...r.slice(0,11),(typeof r[14]==="number"?fmtD(r[14]):""),r[11]||"",r[12]||"",typeof r[13]==="number"?r[13]:""]:r);
   }
-  finalRows=s.finalRows;workbookName=s.workbookName||"Final_Data";fileMeta=s.fileMeta||null;
+  baseImeis=s.baseImeis||[];finalRows=s.finalRows;workbookName=s.workbookName||"Final_Data";fileMeta=s.fileMeta||null;
   if(s.perPage){perPage=s.perPage;$("perPage").value=String(perPage);}
   setStats(...s.stats);
   if(fileMeta){const fi=$("fileinfo");fi.classList.add("show");fi.innerHTML='<div class="fi">XLS</div><div><b>'+escapeHtml(fileMeta.name)+'</b><span>'+(fileMeta.size/1024).toFixed(1)+' KB • restored</span></div>'+FI_TRASH;}
@@ -1588,12 +1796,12 @@ function gsInfo(html,cls){const b=$("gsInfo");b.className="lkinfo "+(cls||"");b.
 let gsuTimer=null;
 function gsuOpen(state){$("gsu").className="gsu show "+state;}
 function gsuClose(){clearTimeout(gsuTimer);gsuTimer=null;$("gsu").className="gsu";}
-function gsuProg(pct,txt){
+function gsuProg(pct,txt,title){
  clearTimeout(gsuTimer);if(!$("gsu").classList.contains("spin"))gsuOpen("spin");
  const ind=!(pct>=5);$("gsuBar").classList.toggle("ind",ind);
  $("gsuBar").style.strokeDashoffset=ind?"":String(264*(1-Math.min(100,pct)/100));
  $("gsuPct").textContent=ind?"":Math.round(pct)+"%";
- $("gsuT").textContent="Uploading to Google Sheet…";$("gsuS").textContent=txt||"";$("gsuFill").style.width=(pct||0)+"%";
+ $("gsuT").textContent=title||"Uploading to Google Sheet…";$("gsuS").textContent=txt||"";$("gsuFill").style.width=(pct||0)+"%";
 }
 function gsuFinish(state,title,sub,auto){
  gsuOpen(state);$("gsuT").textContent=title;$("gsuS").innerHTML=sub||"";
@@ -1760,7 +1968,293 @@ let PROJ_ID="nic";
 try{const sv=localStorage.getItem("nicProject");if(PROJECTS.some(x=>x.id===sv))PROJ_ID=sv;}catch(e){}
 const curProj=()=>PROJECTS.find(x=>x.id===PROJ_ID)||PROJECTS[0];
 function projReady(){return curProj().ready;}
-function stateKey(){return PROJ_ID==="nic"?"state":"state_"+PROJ_ID;}
+/* ---- Tabs: every tab is its own saved dataset inside the project ---- */
+let TABS=[],TAB_ID=null,tabsVer=0,TABS_FRESH=true,tabMode="new",pendingFile=null;
+const tabsKey=()=>"nicTabs_"+PROJ_ID;
+function loadTabs(){
+ let t=null;try{t=JSON.parse(localStorage.getItem(tabsKey())||"null");}catch(e){}
+ TABS=(t&&Array.isArray(t.list))?t.list:[];
+ TAB_ID=(t&&TABS.some(x=>x.id===t.active))?t.active:(TABS[0]?TABS[0].id:null);
+ TABS_FRESH=!t;
+}
+function saveTabs(){try{localStorage.setItem(tabsKey(),JSON.stringify({list:TABS,active:TAB_ID}));}catch(e){}}
+const curTab=()=>TABS.find(x=>x.id===TAB_ID)||null;
+function tabStateKey(id){const b=PROJ_ID==="nic"?"state":"state_"+PROJ_ID;return id==="t1"?b:b+"__"+id;}
+function stateKey(){return tabStateKey(TAB_ID);}
+function paintTabs(){
+ $("tabs").innerHTML=TABS.length?TABS.map(t=>'<div class="tab'+(t.id===TAB_ID?' on':'')+'" role="tab" tabindex="0" data-id="'+t.id+'" aria-selected="'+(t.id===TAB_ID)+'" title="'+escapeHtml(t.name)+'"><span class="tn">'+escapeHtml(t.name)+'</span>'+(t.n>0?'<em>'+t.n.toLocaleString("en-IN")+'</em>':'')+'<button type="button" class="tx" data-del="'+t.id+'" title="Delete tab" aria-label="Delete tab '+escapeHtml(t.name)+'">\u00d7</button></div>').join(""):'<span class="tabhint">No tabs yet. Create one, or just choose a file and you will be asked for a tab name.</span>';
+}
+function setTabCount(n){const t=curTab();if(t&&t.n!==n){t.n=n;saveTabs();paintTabs();}}
+/* The old default "Main" tab is gone: its data (if any) is kept under a name the user chooses; an empty Main is dropped. */
+async function migrateLegacyMain(){
+ let rows=0;
+ try{const st=await DB.get(tabStateKey("t1"));rows=(st&&st.finalRows&&st.finalRows.length)||0;}catch(e){}
+ const m=TABS.find(x=>x.id==="t1"&&x.name==="Main");
+ if(m){
+  if(rows){m.n=rows;m.needName=true;}
+  else{TABS=TABS.filter(x=>x!==m);try{await DB.del(tabStateKey("t1"));}catch(e){}if(TAB_ID==="t1")TAB_ID=TABS[0]?TABS[0].id:null;}
+  saveTabs();
+ }else if(TABS_FRESH&&rows){
+  TABS=[{id:"t1",name:"",n:rows,needName:true}];TAB_ID="t1";saveTabs();
+ }
+}
+async function bootTabs(){
+ loadTabs();paintTabs();
+ await migrateLegacyMain();paintTabs();
+ if(TAB_ID&&projReady())await restoreState();
+ const need=TABS.find(x=>x.needName);if(need){TAB_ID=need.id;saveTabs();paintTabs();openTabModal("legacy");}
+}
+function resetWorkspace(){
+ if(apiAbort)apiAbort.abort();
+ lookup=new Map();vmap=new Map();pairMap=new Map();finalRows=[];baseImeis=[];sourceFile=null;fileMeta=null;page=1;
+ $("file").value="";$("fileinfo").classList.remove("show");$("lkinfo").textContent="";
+ $("process").disabled=true;$("download").disabled=true;$("search").disabled=true;$("search").value="";$("clear").disabled=true;
+ $("vfilter").value="all";$("processLabel").textContent="Process Excel File";
+ $("apiTxt").textContent="";$("apiProg").style.display="none";
+ $("message").className="message";$("message").textContent="";
+ resetStats();render();setStep(1);
+}
+function switchTab(id){
+ if(id===TAB_ID||!TABS.some(t=>t.id===id))return;
+ TAB_ID=id;saveTabs();resetWorkspace();paintTabs();
+ if(projReady())restoreState();
+}
+function openTabModal(mode){
+ tabMode=mode||"new";const legacy=tabMode==="legacy";
+ $("tabmo").classList.toggle("legacy",legacy);
+ $("tabTitle").textContent=legacy?"Name your existing data":tabMode==="gate"?"Name this upload":"New tab";
+ $("tabSub").textContent=legacy?"Your earlier data stays as a tab. New uploads are verified against it.":tabMode==="gate"?"Create a tab for this data. Each tab keeps its own data, stats and table.":"Each tab keeps its own data, stats and table.";
+ $("tabCreate").textContent=legacy?"Save name":"Create tab";
+ $("tabName").value=legacy?"Earlier data":"";$("tabErr").textContent="";$("tabmo").classList.add("show");
+ setTimeout(()=>{$("tabName").focus();if(legacy)$("tabName").select();},60);
+}
+function closeTabModal(){$("tabmo").classList.remove("show");}
+function dismissTabModal(){
+ if(!$("tabmo").classList.contains("show"))return;
+ if(tabMode==="gate"){pendingFile=null;$("file").value="";}
+ else if(tabMode==="legacy"){const t=TABS.find(x=>x.needName);if(t){let nm="Earlier data",k=2;while(TABS.some(x=>x!==t&&x.name.toLowerCase()===nm.toLowerCase()))nm="Earlier data "+(k++);t.name=nm;delete t.needName;saveTabs();paintTabs();insSig="";insCheck();}}
+ closeTabModal();
+}
+function createTab(){
+ const name=$("tabName").value.trim().replace(/\s+/g," ");
+ const err=m=>{$("tabErr").textContent=m;$("tabName").focus();};
+ if(!name)return err("Please enter a tab name.");
+ const legacyTab=tabMode==="legacy"?TABS.find(x=>x.needName):null;
+ if(TABS.some(t=>t!==legacyTab&&t.name.toLowerCase()===name.toLowerCase()))return err("A tab with this name already exists.");
+ if(legacyTab){legacyTab.name=name;delete legacyTab.needName;saveTabs();paintTabs();closeTabModal();insSig="";insCheck();return;}
+ const id="t"+Date.now().toString(36);
+ TABS.push({id,name,n:0});
+ if(tabMode==="gate"){TAB_ID=id;saveTabs();paintTabs();closeTabModal();const f=pendingFile;pendingFile=null;if(f)setFileNow(f);return;}
+ closeTabModal();switchTab(id);
+}
+function deleteTab(id){
+ const t=TABS.find(x=>x.id===id);if(!t)return;
+ if(!confirm('Delete tab "'+t.name+'"?\n\nIts saved data will be removed from this browser.'))return;
+ const idx=TABS.indexOf(t),was=id===TAB_ID;
+ TABS=TABS.filter(x=>x.id!==id);DB.del(tabStateKey(id)).catch(()=>{});tabsVer++;
+ if(was){const nx=TABS[Math.max(0,idx-1)]||TABS[0]||null;TAB_ID=nx?nx.id:null;saveTabs();resetWorkspace();paintTabs();if(TAB_ID&&projReady())restoreState();}
+ else{saveTabs();paintTabs();insSig="";insCheck();}
+}
+$("tabs").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(d){e.stopPropagation();deleteTab(d.dataset.del);return;}const t=e.target.closest(".tab");if(t)switchTab(t.dataset.id);});
+$("tabs").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("tab")){e.preventDefault();switchTab(e.target.dataset.id);}});
+$("tabAdd").addEventListener("click",()=>openTabModal("new"));
+$("tabClose").addEventListener("click",dismissTabModal);$("tabCancel").addEventListener("click",dismissTabModal);
+$("tabmo").addEventListener("click",e=>{if(e.target===$("tabmo"))dismissTabModal();});
+$("tabForm").addEventListener("submit",e=>{e.preventDefault();createTab();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")dismissTabModal();});
+
+/* ---- Date-wise count + new unique data (PDF) ---- */
+let insSig="",insTimer=null,insSeq=0,NEWSET=null,INS_DATA=null,insView="date";
+try{if(localStorage.getItem("nicInsView")==="month")insView="month";}catch(e){}
+function paintInsTable(){
+ const d=INS_DATA;if(!d)return;const m=insView==="month",list=m?d.months:d.days,n=x=>x.toLocaleString("en-IN");
+ $("dtHead").textContent=m?"Month":"Date";
+ $("dateBody").innerHTML=list.map(x=>'<tr><td>'+x[0]+'</td><td>'+n(x[1])+'</td></tr>').join("")+(d.noDate?'<tr class="nd"><td>No date</td><td>'+n(d.noDate)+'</td></tr>':"");
+ $("dateFoot").innerHTML='<span>Total <b>'+n(d.total)+'</b> records</span><span><b>'+n(list.length)+'</b> '+(m?(list.length===1?"month":"months"):(list.length===1?"date":"dates"))+'</span>';
+ $("insBy").textContent=m?"by NIC Activation month, latest first":"by NIC Activation Date, latest first";
+ document.querySelectorAll(".vtab").forEach(b=>{const on=b.dataset.v===insView;b.classList.toggle("on",on);b.setAttribute("aria-selected",String(on));});
+}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".vtab");if(!b)return;insView=b.dataset.v==="month"?"month":"date";try{localStorage.setItem("nicInsView",insView);}catch(_){}paintInsTable();});
+const fmtDMY=ms=>{const d=new Date(ms);return p2(d.getUTCDate())+"/"+p2(d.getUTCMonth()+1)+"/"+d.getUTCFullYear();};
+let expT=0;
+function updExpiry(){
+ const now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+ let exp=0,have=0;
+ for(const r of finalRows){const e=toMs(r[8]);if(e!==""){have++;if(e<today)exp++;}}
+ $("prevAct").textContent=exp.toLocaleString("en-IN");
+ $("prevActDate").textContent=have?"Before "+fmtDMY(today):"No expiry data yet";
+}
+function extraStats(){
+ // Previous records = back-dated rows: NIC activation date earlier than the latest date in the data
+ let latest="";
+ for(const r of finalRows){const ms=toMs(r[4]);if(ms!==""&&(latest===""||ms>latest))latest=ms;}
+ let prev=0;
+ if(latest!=="")for(const r of finalRows){const ms=toMs(r[4]);if(ms!==""&&ms<latest)prev++;}
+ $("uniqImei").textContent=prev.toLocaleString("en-IN");
+ $("prevRecSub").textContent=latest===""?"No dates found":"Before "+fmtDMY(latest);
+ updExpiry();
+}
+function insCheck(){
+ const n=finalRows.length;
+ const sig=PROJ_ID+"|"+TAB_ID+"|"+n+"|"+(n?clean(finalRows[0][1])+"~"+clean(finalRows[n-1][1]):"")+"|"+$("newMode").value+"|"+tabsVer+"|"+baseImeis.length;
+ if(sig===insSig)return;insSig=sig;
+ extraStats();
+ clearTimeout(insTimer);insTimer=setTimeout(runInsights,80);
+}
+async function runInsights(){
+ const seq=++insSeq,rows=finalRows;
+ if(!rows.length){$("ins").hidden=true;NEWSET=null;return;}
+ // date-wise count
+ const byDay=new Map();let noDate=0;
+ for(const r of rows){const ms=toMs(r[4]);if(ms==="")noDate++;else byDay.set(ms,(byDay.get(ms)||0)+1);}
+ // newest first, so the current date / month is always on top
+ const days=[...byDay.keys()].sort((a,b)=>b-a);
+ const byMonth=new Map();for(const [ms,c] of byDay){const d=new Date(ms),k=d.getUTCFullYear()*100+d.getUTCMonth();byMonth.set(k,(byMonth.get(k)||0)+c);}
+ const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+ INS_DATA={days:days.map(ms=>[fmtDMY(ms),byDay.get(ms)]),months:[...byMonth.keys()].sort((a,b)=>b-a).map(k=>[MN[k%100]+" "+Math.floor(k/100),byMonth.get(k)]),noDate,total:rows.length};
+ paintInsTable();
+ // new unique IMEIs vs earlier tab(s)
+ const idx=TABS.findIndex(t=>t.id===TAB_ID),mode=$("newMode").value,hasBase=baseImeis.length>0;
+ const earlier=idx<=0?[]:(mode==="prev"?[TABS[idx-1]]:TABS.slice(0,idx));
+ $("newMode").disabled=idx<=0;
+ const known=new Set(baseImeis);
+ for(const t of earlier){
+  try{const st=await DB.get(tabStateKey(t.id));if(st&&st.finalRows)for(const r of st.finalRows){const k=clean(r[1]);if(k)known.add(k);}}catch(e){}
+ }
+ if(seq!==insSeq)return;
+ const newRows=rows.filter(r=>{const k=clean(r[1]);return k&&!known.has(k);});
+ const newImeis=new Set(newRows.map(r=>clean(r[1])));
+ NEWSET={rows:newRows,imeis:newImeis.size,against:earlier.map(t=>t.name),tab:curTab()?curTab().name:"",total:rows.length,prev:rows.length-newRows.length};
+ $("insBrief").textContent=days.length+(days.length===1?" date":" dates")+" \u00b7 "+newImeis.size.toLocaleString("en-IN")+" new IMEIs";
+ $("newCount").textContent=newImeis.size.toLocaleString("en-IN");
+ $("newTabName").textContent=NEWSET.tab;
+ const allImeis=new Set(rows.map(r=>clean(r[1])).filter(Boolean)),nI=x=>x.toLocaleString("en-IN");
+ $("newSub").textContent=hasBase?"Latest upload checked against "+nI(baseImeis.length)+" IMEIs"
+  :!earlier.length?"No earlier tab to compare with, so every IMEI here is new."
+  :"Verified against "+(earlier.length===1?'tab "'+earlier[0].name+'"':earlier.length+" earlier tabs")+" ("+nI(known.size)+" IMEIs there).";
+ const dts=[...byDay.keys()].sort((a,b)=>b-a),curD=dts.length?fmtDMY(dts[0]):"",backD=dts.length>1?fmtDMY(dts[1]):"";
+ $("newVrf").innerHTML='<div class="v1"><span>IMEIs'+(curD?' <em>'+curD+'</em>':'')+'</span><b>'+nI(allImeis.size)+'</b></div><div class="v2"><span>Already existed'+(backD?' <em>'+backD+'</em>':'')+'</span><b>'+nI(allImeis.size-newImeis.size)+'</b></div><div class="v3"><span>New unique</span><b>'+nI(newImeis.size)+'</b></div>';
+ $("newPdf").disabled=!newRows.length;$("newErr").textContent="";
+ $("ins").hidden=false;
+}
+$("newMode").addEventListener("change",insCheck);
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("Could not load the PDF library. Check your internet connection."));document.head.appendChild(s);});}
+async function ensurePdfLib(){
+ if(!(window.jspdf&&window.jspdf.jsPDF))await loadScript("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js");
+ if(!window.jspdf.jsPDF.API.autoTable)await loadScript("https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js");
+}
+const PDF_ICON_PATH="M14,7V.46c.91,.35,1.75,.88,2.46,1.59l3.48,3.49c.71,.71,1.24,1.55,1.59,2.46h-6.54c-.55,0-1-.45-1-1Zm8,3.49v8.51c0,2.76-2.24,5-5,5H7c-2.76,0-5-2.24-5-5V5C2,2.24,4.24,0,7,0h4.51c.16,0,.32,.01,.49,.02V7c0,1.65,1.35,3,3,3h6.98c.01,.16,.02,.32,.02,.49Zm-8.7,6.51l1.97-2.36c.35-.42,.3-1.05-.13-1.41-.43-.35-1.05-.3-1.41,.13l-1.73,2.08-1.73-2.08c-.35-.42-.98-.48-1.41-.13-.42,.35-.48,.98-.13,1.41l1.97,2.36-1.97,2.36c-.35,.42-.3,1.05,.13,1.41,.19,.16,.41,.23,.64,.23,.29,0,.57-.12,.77-.36l1.73-2.08,1.73,2.08c.2,.24,.48,.36,.77,.36,.23,0,.45-.08,.64-.23,.42-.35,.48-.98,.13-1.41l-1.97-2.36Z";
+async function pdfLogo(){
+ try{
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="256" height="256"><path fill="#ffffff" d="'+PDF_ICON_PATH+'"/></svg>';
+  const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);await img.decode();
+  const c=document.createElement("canvas");c.width=c.height=256;c.getContext("2d").drawImage(img,0,0,256,256);return c.toDataURL("image/png");
+ }catch(e){return null;}
+}
+async function buildNewPdf(){
+ const ns=NEWSET;
+ await ensurePdfLib();
+ const logo=await pdfLogo();
+ const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:"landscape",unit:"mm",format:"a4"});
+ const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),fmtN=n=>n.toLocaleString("en-IN");
+ const NAVY=[13,27,58],BLUE=[29,94,224],MUTED=[120,134,163];
+ const now=new Date(),stamp=now.toLocaleString("en-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+ const who=curProj().name+" | "+ns.tab;
+ doc.setProperties({title:"New Unique Records - "+who,author:curProj().name+" Excel Formatter",subject:"New unique IMEIs"});
+ // header band
+ doc.setFillColor(...NAVY);doc.rect(0,0,W,31,"F");
+ doc.setFillColor(21,48,106);doc.triangle(W-95,0,W,0,W,31,"F");
+ doc.setFillColor(...BLUE);doc.rect(0,31,W,1.6,"F");
+ if(logo)doc.addImage(logo,"PNG",10,6.5,17,17);
+ doc.setFont("helvetica","bold");doc.setFontSize(20);doc.setTextColor(255,255,255);doc.text("New Unique Records",32,15);
+ doc.setFont("helvetica","normal");doc.setFontSize(10.5);doc.setTextColor(170,196,245);doc.text(who,32,22.5);
+ doc.setFontSize(7);doc.setTextColor(150,172,218);doc.text("GENERATED",W-10,11,{align:"right"});
+ doc.setFontSize(10);doc.setTextColor(255,255,255);doc.text(stamp,W-10,17,{align:"right"});
+ // stat cards
+ const cards=[["TOTAL RECORDS",fmtN(ns.total),[29,94,224],[233,240,254]],["PREVIOUS RECORDS",fmtN(ns.prev),[196,111,0],[255,245,226]],["NEW IMEIs",fmtN(ns.imeis),[14,140,94],[228,246,238]]];
+ cards.forEach((c,i)=>{
+  const x=10+i*69,y=38,w=64,h=18;
+  doc.setFillColor(...c[3]);doc.roundedRect(x,y,w,h,2.2,2.2,"F");
+  doc.setFillColor(...c[2]);doc.roundedRect(x,y,1.8,h,0.9,0.9,"F");
+  doc.setFont("helvetica","bold");doc.setFontSize(7.4);doc.setTextColor(...c[2]);doc.text(c[0],x+6,y+6.2);
+  doc.setFontSize(16);doc.text(c[1],x+6,y+14.2);
+ });
+ if(ns.rows.length!==ns.imeis){doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(...MUTED);doc.text("Listing "+fmtN(ns.rows.length)+" records of the new IMEIs",W-10,50,{align:"right"});}
+ const head=[["Sr. No.","IMEI No.","Device Serial No.","Status","Activation Date","Vehicle Reg No (VLTD)","Vehicle Reg No (Vahan)","SIM Activation","SIM Expiry","Client Name"]];
+ const body=ns.rows.map((r,i)=>[String(i+1),clean(r[1]),clean(r[2]),clean(r[3]),clean(r[4]),clean(r[5])||"Not Mapped",clean(r[6])||"Not Mapped",clean(r[7])||"-",clean(r[8])||"-",clean(r[13])||"-"]);
+ doc.autoTable({head,body,startY:62,margin:{top:16,left:10,right:10,bottom:16},theme:"plain",
+  styles:{font:"helvetica",fontSize:7.6,cellPadding:{top:2.1,bottom:2.1,left:2.2,right:2.2},textColor:NAVY,lineColor:[226,232,244],lineWidth:{bottom:.2},overflow:"linebreak",valign:"middle"},
+  headStyles:{fillColor:NAVY,textColor:255,fontStyle:"bold",lineWidth:0},
+  alternateRowStyles:{fillColor:[246,249,255]},
+  columnStyles:{0:{cellWidth:13,halign:"center"},1:{cellWidth:29},2:{cellWidth:38},3:{cellWidth:19},4:{cellWidth:31},5:{cellWidth:30},6:{cellWidth:30},7:{cellWidth:23},8:{cellWidth:23}},
+  showHead:"everyPage",
+  didParseCell:d=>{
+   if(d.section!=="body")return;
+   if(d.column.index===0){d.cell.styles.textColor=BLUE;d.cell.styles.fontStyle="bold";}
+   if(d.column.index===3){d.cell.styles.textColor=/^ACTIVATED$/i.test(d.cell.raw)?[14,130,90]:[196,111,0];d.cell.styles.fontStyle="bold";}
+   if((d.column.index===5||d.column.index===6)&&d.cell.raw==="Not Mapped"){d.cell.styles.textColor=[196,111,0];d.cell.styles.fontStyle="bold";}
+  },
+  didDrawPage:d=>{
+   if(d.pageNumber>1){doc.setFillColor(...NAVY);doc.rect(0,0,W,9,"F");doc.setFillColor(...BLUE);doc.rect(0,9,W,.9,"F");doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(255,255,255);doc.text("New Unique Records",10,6);doc.setFont("helvetica","normal");doc.setTextColor(170,196,245);doc.text(who,W-10,6,{align:"right"});}
+  }});
+ const pages=doc.internal.getNumberOfPages();
+ for(let i=1;i<=pages;i++){doc.setPage(i);doc.setDrawColor(226,232,244);doc.setLineWidth(.25);doc.line(10,H-11,W-10,H-11);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(...MUTED);doc.text(curProj().name+" Excel Formatter",10,H-6.5);doc.text("Page "+i+" of "+pages,W-10,H-6.5,{align:"right"});}
+ const safe=t=>String(t).replace(/[^A-Za-z0-9]+/g,"_").replace(/^_+|_+$/g,"");
+ const filename="New_Unique_"+safe(curProj().name)+"_"+safe(ns.tab)+"_"+now.getFullYear()+"-"+p2(now.getMonth()+1)+"-"+p2(now.getDate())+".pdf";
+ return {blob:doc.output("blob"),filename,pages,who};
+}
+/* preview -> download (with progress / done animation) */
+let pdfCur=null,pdfUrl="",pdfBusy=false;
+function closePdfPreview(){
+ if(pdfBusy)return;
+ $("pdfmo").classList.remove("show");$("pdfBody").innerHTML="";
+ if(pdfUrl){URL.revokeObjectURL(pdfUrl);pdfUrl="";}pdfCur=null;
+}
+async function openPdfPreview(){
+ const ns=NEWSET;if(!ns||!ns.rows.length)return;
+ const b=$("newPdf");b.disabled=true;$("newErr").textContent="";
+ const lab=b.lastChild;const old=lab.textContent;lab.textContent="Preparing preview...";
+ try{
+  pdfCur=await buildNewPdf();
+  if(pdfUrl)URL.revokeObjectURL(pdfUrl);
+  pdfUrl=URL.createObjectURL(pdfCur.blob);
+  $("pdfSub").textContent=pdfCur.who+"  •  "+ns.imeis.toLocaleString("en-IN")+" new IMEIs  •  "+pdfCur.pages+(pdfCur.pages===1?" page":" pages");
+  $("pdfBody").innerHTML=navigator.pdfViewerEnabled===false
+   ?'<div class="pdfnone"><b>Inline preview is not supported in this browser.</b><span>You can still download the PDF with the button above.</span></div>'
+   :'<iframe title="PDF preview" src="'+pdfUrl+'#toolbar=0&navpanes=0&view=Fit"></iframe>';
+  $("pdfmo").classList.add("show");
+ }catch(e){$("newErr").textContent=e.message||"Could not create the PDF.";}
+ lab.textContent=old;b.disabled=!(NEWSET&&NEWSET.rows.length);
+}
+function pdfDownload(){
+ if(!pdfCur||pdfBusy)return;
+ pdfBusy=true;const cur=pdfCur,url=pdfUrl;
+ let pct=0;gsuProg(0,cur.filename,"Downloading PDF...");
+ const iv=setInterval(()=>{
+  pct=Math.min(100,pct+6+Math.random()*5);gsuProg(pct,cur.filename,"Downloading PDF...");
+  if(pct>=100){
+   clearInterval(iv);
+   const a=document.createElement("a");a.href=url;a.download=cur.filename;document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>{
+    pdfBusy=false;$("pdfmo").classList.remove("show");$("pdfBody").innerHTML="";
+    gsuFinish("done","Download complete!","<b>"+escapeHtml(cur.filename)+"</b><br>"+cur.pages+(cur.pages===1?" page":" pages")+" • "+NEWSET.imeis.toLocaleString("en-IN")+" new IMEIs",true);
+    setTimeout(()=>{if(pdfUrl===url){URL.revokeObjectURL(url);pdfUrl="";pdfCur=null;}},4000);
+   },350);
+  }
+ },90);
+}
+$("pdfDl").addEventListener("click",pdfDownload);
+$("pdfClose").addEventListener("click",closePdfPreview);
+$("pdfmo").addEventListener("click",e=>{if(e.target===$("pdfmo"))closePdfPreview();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePdfPreview();});
+/* collapsible summary card */
+function setInsOpen(open,save){
+ $("ins").classList.toggle("closed",!open);$("insBar").setAttribute("aria-expanded",String(open));
+ if(save){try{localStorage.setItem("nicInsOpen",open?"1":"0");}catch(e){}}
+}
+$("insBar").addEventListener("click",()=>setInsOpen($("ins").classList.contains("closed"),true));
+try{if(localStorage.getItem("nicInsOpen")==="0")setInsOpen(false,false);}catch(e){}
+$("newPdf").addEventListener("click",openPdfPreview);
 function paintProject(){
  const pr=curProj();
  $("pname").textContent=pr.name;
@@ -1772,18 +2266,11 @@ function paintProject(){
 function setPMenu(open){$("psel").classList.toggle("open",open);$("pbtn").setAttribute("aria-expanded",open?"true":"false");}
 function switchProject(id){
  if(id===PROJ_ID)return;
- if(apiAbort)apiAbort.abort();
  PROJ_ID=id;try{localStorage.setItem("nicProject",id);}catch(e){}
- // clear what is on screen (each project keeps its own saved data)
- lookup=new Map();vmap=new Map();pairMap=new Map();finalRows=[];sourceFile=null;fileMeta=null;page=1;
- $("file").value="";$("fileinfo").classList.remove("show");$("lkinfo").textContent="";
- $("process").disabled=true;$("download").disabled=true;$("search").disabled=true;$("search").value="";$("clear").disabled=true;
- $("vfilter").value="all";$("processLabel").textContent="Process Excel File";
- $("apiTxt").textContent="";$("apiProg").style.display="none";
- $("message").className="message";$("message").textContent="";
- resetStats();render();setStep(1);paintProject();
+ // clear what is on screen (each project and each tab keeps its own saved data)
+ TAB_ID=null;TABS=[];resetWorkspace();paintTabs();paintProject();
  if(!projReady())showMessage(curProj().name+" source column mapping is not set up yet. It will be added here once the mapping is available; use NIC until then.","error");
- else restoreState();
+ bootTabs();
 }
 $("pbtn").addEventListener("click",e=>{e.stopPropagation();setPMenu(!$("psel").classList.contains("open"));});
 $("pmenu").addEventListener("click",e=>{const o=e.target.closest(".po");if(!o)return;setPMenu(false);switchProject(o.dataset.id);});
@@ -1791,7 +2278,8 @@ document.addEventListener("click",e=>{if(!$("psel").contains(e.target))setPMenu(
 document.addEventListener("keydown",e=>{if(e.key==="Escape")setPMenu(false);});
 paintProject();
 resetStats();render();
-if(projReady())restoreState();else showMessage(curProj().name+" source column mapping is not set up yet. It will be added here once the mapping is available; use NIC until then.","error");
+bootTabs();
+if(!projReady())showMessage(curProj().name+" source column mapping is not set up yet. It will be added here once the mapping is available; use NIC until then.","error");
 </script>
 </body>
 </html>
